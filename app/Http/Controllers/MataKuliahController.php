@@ -36,4 +36,44 @@ class MataKuliahController extends Controller
 
         return redirect()->to('/matakuliah');
     }
+
+    // ----------------------------
+    // Tambahan untuk Modul 6
+    // ----------------------------
+
+    // Menampilkan form edit data lama
+    public function edit($id)
+    {
+        $mk = MataKuliah::findOrFail($id);
+        return view('edit_mk', [
+            'title' => 'Edit Mata Kuliah',
+            'mk' => $mk
+        ]);
+    }
+
+    // Memperbarui data di database
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'nama_mk' => 'required',
+            'sks' => 'required|integer|min:1|max:6',
+        ]);
+
+        $mk = MataKuliah::findOrFail($id);
+        $mk->update([
+            'nama_mk' => $request->input('nama_mk'),
+            'sks' => $request->input('sks'),
+        ]);
+
+        return redirect()->to('/mata-kuliah')->with('success', 'Data berhasil diperbarui!');
+    }
+
+    // Menghapus data dari database
+    public function destroy($id)
+    {
+        $mk = MataKuliah::findOrFail($id);
+        $mk->delete();
+
+        return redirect()->to('/mata-kuliah')->with('success', 'Data berhasil dihapus!');
+    }
 }
